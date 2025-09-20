@@ -1,3 +1,8 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
 .App {
   text-align: center;
 }
@@ -34,5 +39,51 @@
   }
   to {
     transform: rotate(360deg);
+  }
+}
+
+.main-content {
+  margin-left: 80px;
+  transition: margin-left 0.3s ease;
+  min-height: calc(100vh - 64px);
+  background-color: #fff;
+  padding-top: 16px;
+}
+
+.main-content.sidebar-open {
+  margin-left: 280px;
+}
+
+.notes-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+@media (max-width: 768px) {
+  .main-content {
+    margin-left: 60px;
+  }
+  
+  .main-content.sidebar-open {
+    margin-left: 60px;
+  }
+  
+  .notes-container {
+    padding: 0 8px;
+  }
+}
+
+@media (max-width: 600px) {
+  .main-content {
+    margin-left: 0;
+  }
+  
+  .main-content.sidebar-open {
+    margin-left: 0;
+  }
+  
+  .notes-container {
+    padding: 0 4px;
   }
 }

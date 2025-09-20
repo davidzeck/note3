@@ -1,0 +1,178 @@
+.note-input-container {
+  max-width: 600px;
+  margin: 32px auto;
+  padding: 0 16px;
+  position: relative;
+  z-index: 1;
+}
+
+.note-input-collapsed,
+.note-input-expanded {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 1px 2px 0 rgba(60, 64, 67, 0.302),
+              0 2px 6px 2px rgba(60, 64, 67, 0.149);
+  transition: box-shadow 0.2s ease;
+  width: 100%;
+}
+
+/* Collapsed State Styles */
+.note-input-collapsed {
+  display: flex;
+  align-items: center;
+  padding: 8px 16px;
+  min-height: 46px;
+}
+
+.note-input-collapsed input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 16px;
+  padding: 8px;
+}
+
+.quick-actions {
+  display: flex;
+  gap: 12px;
+}
+
+/* Expanded State Styles */
+.note-input-expanded {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.title-input {
+  border: none;
+  outline: none;
+  font-size: 16px;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+
+.note-input-expanded textarea {
+  border: none;
+  outline: none;
+  font-size: 14px;
+  resize: none;
+  min-height: 80px;
+  margin-bottom: 16px;
+}
+
+.note-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.left-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.note-input-container button {
+  background: none;
+  border: none;
+  padding: 8px;
+  cursor: pointer;
+  color: #5f6368;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+}
+
+.note-input-container button:hover {
+  background-color: rgba(95, 99, 104, 0.039);
+}
+
+.close-button {
+  width: auto !important;
+  height: auto !important;
+  padding: 8px 24px !important;
+  border-radius: 4px !important;
+  font-size: 14px;
+}
+
+/* Hover effects */
+.note-input-collapsed:hover,
+.note-input-expanded:hover {
+  box-shadow: 0 1px 3px 0 rgba(60, 64, 67, 0.302),
+              0 4px 8px 3px rgba(60, 64, 67, 0.149);
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+  .note-input-container {
+    max-width: 500px;
+    margin: 16px auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .note-input-container {
+    max-width: 100%;
+    margin: 16px 8px;
+    padding: 0;
+  }
+
+  .quick-actions {
+    gap: 4px;
+  }
+
+  .left-actions {
+    gap: 4px;
+  }
+
+  .note-input-container button {
+    width: 28px;
+    height: 28px;
+    padding: 6px;
+  }
+
+  .close-button {
+    padding: 6px 16px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .note-actions {
+    flex-direction: column-reverse;
+    align-items: flex-end;
+  }
+
+  .left-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .close-button {
+    margin-bottom: 8px;
+  }
+}
+
+.delete-button {
+  color: #5f6368;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.delete-button:hover {
+  color: #d93025;
+  background-color: rgba(217, 48, 37, 0.039);
+}
+
+.left-actions button {
+  opacity: 0.8;
+  transition: opacity 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.left-actions button:hover {
+  opacity: 1;
+} 

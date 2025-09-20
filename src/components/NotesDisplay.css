@@ -1,0 +1,133 @@
+.notes-display-container {
+  margin-top: 32px;
+  position: relative;
+  z-index: 1;
+}
+
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+  padding: 16px;
+}
+
+.note-card {
+  background: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 16px;
+  position: relative;
+  transition: box-shadow 0.2s ease;
+  min-height: 100px;
+  cursor: pointer;
+}
+
+.note-card:hover {
+  box-shadow: 0 1px 2px 0 rgba(60, 64, 67, 0.302),
+              0 2px 6px 2px rgba(60, 64, 67, 0.149);
+}
+
+.note-title {
+  font-size: 1rem;
+  font-weight: 500;
+  margin-bottom: 8px;
+  word-wrap: break-word;
+}
+
+.note-content {
+  font-size: 0.875rem;
+  color: #202124;
+  margin-bottom: 36px; /* Space for actions */
+  word-wrap: break-word;
+}
+
+.note-card-actions {
+  display: none;
+  gap: 4px;
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  right: 8px;
+  background-color: white;
+  padding: 4px;
+  border-radius: 4px;
+}
+
+.note-card:hover .note-card-actions {
+  display: flex;
+}
+
+.note-card-actions button {
+  background: none;
+  border: none;
+  padding: 6px;
+  cursor: pointer;
+  color: #5f6368;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  min-height: 32px;
+  opacity: 0.8;
+  transition: opacity 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.note-card-actions button:hover {
+  background-color: rgba(95, 99, 104, 0.039);
+  opacity: 1;
+}
+
+.notes-loading, .notes-error {
+  text-align: center;
+  padding: 2rem;
+  color: #5f6368;
+  margin-top: 32px;
+}
+
+.notes-error {
+  color: #d93025;
+}
+
+/* Responsive styles */
+@media (max-width: 768px) {
+  .notes-grid {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+    padding: 12px;
+  }
+}
+
+@media (max-width: 600px) {
+  .notes-grid {
+    grid-template-columns: 1fr;
+    padding: 8px;
+  }
+  
+  .note-card-actions {
+    display: flex;
+  }
+  
+  .notes-display-container {
+    margin-top: 16px;
+  }
+}
+
+.delete-button {
+  color: #5f6368;
+  transition: color 0.2s ease;
+}
+
+.delete-button:hover {
+  color: #d93025;
+  background-color: rgba(217, 48, 37, 0.039);
+}
+
+.note-card-actions button {
+  opacity: 0.8;
+  transition: opacity 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.note-card-actions button:hover {
+  opacity: 1;
+} 
